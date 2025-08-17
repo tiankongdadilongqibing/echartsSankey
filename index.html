@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECharts桑基图API详细演示</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .demo-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .chart-container {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .controls {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .control-group {
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ECharts桑基图API详细演示</h1>
+            <p>全面展示桑基图的各种配置选项和交互功能</p>
+        </div>
+
+        <div class="demo-section">
+            <h2>1. 基础桑基图</h2>
+            <p>展示桑基图的基本用法，包含节点和连接线的配置。</p>
+            <div class="chart-container" id="basicSankey"></div>
+            <div class="controls">
+                <div class="control-group">
+                    <label>节点数量:</label>
+                    <input type="range" id="nodeCount" min="3" max="8" value="5">
+                    <span id="nodeCountValue">5</span>
+                </div>
+                <div class="control-group">
+                    <button onclick="updateBasicSankey()">更新图表</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>2. 高级配置桑基图</h2>
+            <p>演示桑基图的高级配置选项，包括样式、标签、提示框等。</p>
+            <div class="chart-container" id="advancedSankey"></div>
+            <div class="controls">
+                <div class="control-group">
+                    <label>节点颜色:</label>
+                    <select id="nodeColor">
+                        <option value="category">分类颜色</option>
+                        <option value="gradient">渐变色</option>
+                        <option value="custom">自定义颜色</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <button onclick="updateAdvancedSankey()">应用样式</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>3. 数据动态更新演示</h2>
+            <p>展示如何动态更新桑基图的数据，包括添加/删除节点和连接线。</p>
+            <div class="chart-container" id="dynamicSankey"></div>
+            <div class="controls">
+                <div class="control-group">
+                    <button onclick="addRandomNode()">添加随机节点</button>
+                </div>
+                <div class="control-group">
+                    <button onclick="updateRandomData()">更新随机数据</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sankey-demo.js"></script>
+</body>
+</html>
